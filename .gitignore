@@ -1,0 +1,9 @@
+﻿# Godot cache and builds (regenerated)
+.import/
+android/build/
+*.apk
+*.aab
+# Contains keystore passwords - kept on the flash drive backup only
+export_presets.cfg
+*.keystore
+*.jks

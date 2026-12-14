@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/potion.wav-e487ab8a6ada96591de0c207839aa0f3.sample"
+
+[deps]
+
+source_file="res://Music/potion.wav"
+dest_files=[ "res://.import/potion.wav-e487ab8a6ada96591de0c207839aa0f3.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

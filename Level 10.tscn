@@ -1,0 +1,271 @@
+[gd_scene load_steps=22 format=2]
+
+[ext_resource path="res://TileMap.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://enemy_knight.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Sprites and Animations/thin platform closed 1-export.png" type="Texture" id=4]
+[ext_resource path="res://player_bow.tscn" type="PackedScene" id=5]
+[ext_resource path="res://falling_platform.gd" type="Script" id=6]
+[ext_resource path="res://Music/Gravelfall2.wav" type="AudioStream" id=7]
+[ext_resource path="res://animation/shake.tres" type="Animation" id=8]
+[ext_resource path="res://Level 10.gd" type="Script" id=9]
+[ext_resource path="res://Door.tscn" type="PackedScene" id=10]
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 16, 2 )
+
+[sub_resource type="Animation" id=4]
+resource_name = "moving_platform_2"
+length = 4.0
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.4, 2, 2.4 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -418, 106 ), Vector2( -418, 106 ), Vector2( -418, -100 ), Vector2( -418, -100 ) ]
+}
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 16, 2 )
+
+[sub_resource type="Animation" id=5]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 144, 108 ) ]
+}
+
+[sub_resource type="Animation" id=6]
+resource_name = "shake"
+length = 0.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.2, 0.25 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 144, 108 ), Vector2( 140, 108 ), Vector2( 148, 108 ), Vector2( 140, 108 ), Vector2( 148, 108 ), Vector2( 144, 108 ) ]
+}
+
+[sub_resource type="RectangleShape2D" id=26]
+extents = Vector2( 16, 2 )
+
+[sub_resource type="Animation" id=27]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 4, 108 ) ]
+}
+
+[sub_resource type="Animation" id=7]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( -132, 108 ) ]
+}
+
+[sub_resource type="Animation" id=8]
+resource_name = "shake"
+length = 0.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.2, 0.25 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -132, 108 ), Vector2( -136, 108 ), Vector2( -128, 108 ), Vector2( -136, 108 ), Vector2( -128, 108 ), Vector2( -132, 108 ) ]
+}
+
+[sub_resource type="RectangleShape2D" id=28]
+extents = Vector2( 206.5, 37.5 )
+
+[sub_resource type="Environment" id=29]
+background_mode = 4
+glow_enabled = true
+glow_hdr_threshold = 1.5
+glow_high_quality = true
+
+[node name="Level 10" type="Node2D"]
+position = Vector2( -3, -2 )
+script = ExtResource( 9 )
+
+[node name="TileMap" parent="." instance=ExtResource( 1 )]
+tile_data = PoolIntArray( -262151, 1073741839, 0, -262150, 1073741834, 0, -262149, 1073741834, 0, -262148, 1073741834, 0, -262147, 1073741834, 0, -262146, 1073741834, 0, -262145, 1073741834, 0, -327680, 1073741834, 0, -327679, 1073741834, 0, -327678, 1073741834, 0, -327677, 1073741834, 0, -327676, 1073741834, 0, -327675, 1073741834, 0, -327674, 1610612751, 0, -196615, 1073741830, 0, -196614, 1610612745, 0, -196613, 1610612745, 0, -196612, 1610612745, 0, -196611, 1610612745, 0, -196610, 1610612745, 0, -196609, 1610612745, 0, -262144, 1610612745, 0, -262143, 1610612745, 0, -262142, 1610612745, 0, -262141, 1610612745, 0, -262140, 1610612745, 0, -262139, 1610612745, 0, -262138, 1610612742, 0, -131079, 1073741830, 0, -131078, 1610612745, 0, -131077, 1610612745, 0, -131076, 1610612745, 0, -131075, 1610612745, 0, -131074, 1610612745, 0, -131073, 1610612745, 0, -196608, 1610612745, 0, -196607, 1610612745, 0, -196606, 1610612745, 0, -196605, 1610612745, 0, -196604, 1610612745, 0, -196603, 1610612745, 0, -196602, 1610612742, 0, -65543, 1073741830, 0, -65542, 1610612745, 0, -65541, 1073741833, 0, -65540, 1073741833, 0, -65539, 1073741833, 0, -65538, 1073741833, 0, -65537, 1073741833, 0, -131072, 1073741833, 0, -131071, 1073741833, 0, -131070, 1073741833, 0, -131069, 1073741833, 0, -131068, 1610612745, 0, -131067, 1610612745, 0, -131066, 1610612742, 0, -7, 1073741830, 0, -6, 1073741833, 0, -5, 1073741833, 0, -4, 1073741833, 0, -3, 1073741833, 0, -2, 1073741833, 0, -1, 1073741833, 0, -65536, 1073741833, 0, -65535, 1073741833, 0, -65534, 1073741833, 0, -65533, 1073741833, 0, -65532, 1610612745, 0, -65531, 1610612745, 0, -65530, 1610612742, 0, 65529, 1073741830, 0, 65530, 1610612745, 0, 65531, 1073741833, 0, 65532, 1073741833, 0, 65533, 1073741833, 0, 65534, 1073741833, 0, 65535, 1073741833, 0, 0, 1073741833, 0, 1, 1073741833, 0, 2, 1073741833, 0, 3, 1073741833, 0, 4, 1073741833, 0, 5, 1610612745, 0, 6, 1610612742, 0, 131065, 1073741830, 0, 131066, 1610612745, 0, 131067, 1073741833, 0, 131068, 1073741833, 0, 131069, 1073741833, 0, 131070, 1073741833, 0, 131071, 1073741833, 0, 65536, 1073741833, 0, 65537, 1073741833, 0, 65538, 1073741833, 0, 65539, 1073741833, 0, 65540, 1073741833, 0, 65541, 1610612745, 0, 65542, 1610612742, 0, 196601, 1073741830, 0, 196602, 1610612745, 0, 196603, 1073741833, 0, 196604, 1073741833, 0, 196605, 1073741833, 0, 196606, 1073741833, 0, 196607, 1073741833, 0, 131072, 1073741833, 0, 131073, 1610612745, 0, 131074, 1610612745, 0, 131075, 1610612745, 0, 131076, 1610612745, 0, 131077, 1610612745, 0, 131078, 1610612742, 0, 262137, 1073741830, 0, 262138, 1610612745, 0, 262139, 1610612745, 0, 262140, 1610612745, 0, 262141, 1610612745, 0, 262142, 1610612745, 0, 262143, 1610612745, 0, 196608, 1610612745, 0, 196609, 1610612745, 0, 196610, 1610612745, 0, 196611, 1610612745, 0, 196612, 1610612745, 0, 196613, 1610612745, 0, 196614, 1610612742, 0, 327673, 15, 0, 327674, 536870922, 0, 327675, 536870922, 0, 327676, 536870922, 0, 327677, 536870922, 0, 327678, 536870922, 0, 327679, 536870922, 0, 262144, 536870922, 0, 262145, 536870922, 0, 262146, 536870922, 0, 262147, 536870922, 0, 262148, 536870922, 0, 262149, 536870922, 0, 262150, 536870927, 0 )
+
+[node name="enemy_knight" parent="." instance=ExtResource( 3 )]
+position = Vector2( 0, 113 )
+
+[node name="moving platform4" type="KinematicBody2D" parent="."]
+position = Vector2( -77, 81 )
+collision_layer = 2
+motion/sync_to_physics = true
+
+[node name="Sprite" type="Sprite" parent="moving platform4"]
+position = Vector2( 0, 12 )
+texture = ExtResource( 4 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="moving platform4"]
+position = Vector2( 0, -2 )
+shape = SubResource( 3 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="moving platform4"]
+playback_process_mode = 0
+anims/moving_platform_1 = SubResource( 4 )
+
+[node name="moving platform5" type="KinematicBody2D" parent="."]
+position = Vector2( 73, 81 )
+collision_layer = 2
+motion/sync_to_physics = true
+
+[node name="Sprite" type="Sprite" parent="moving platform5"]
+position = Vector2( 0, 12 )
+texture = ExtResource( 4 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="moving platform5"]
+position = Vector2( 0, -2 )
+shape = SubResource( 3 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="moving platform5"]
+playback_process_mode = 0
+anims/moving_platform_1 = SubResource( 4 )
+
+[node name="player_bow" parent="." instance=ExtResource( 5 )]
+position = Vector2( -145, 117 )
+
+[node name="falling_platform" type="KinematicBody2D" parent="."]
+position = Vector2( 144, 108 )
+collision_layer = 2
+motion/sync_to_physics = true
+script = ExtResource( 6 )
+
+[node name="Sprite" type="Sprite" parent="falling_platform"]
+texture = ExtResource( 4 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="falling_platform"]
+position = Vector2( 0, -14 )
+shape = SubResource( 1 )
+one_way_collision = true
+one_way_collision_margin = 75.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="falling_platform"]
+anims/RESET = SubResource( 5 )
+anims/shake = SubResource( 6 )
+
+[node name="reset_timer" type="Timer" parent="falling_platform"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="falling_platform"]
+stream = ExtResource( 7 )
+
+[node name="falling_platform2" type="KinematicBody2D" parent="."]
+position = Vector2( 4, 108 )
+collision_layer = 2
+motion/sync_to_physics = true
+script = ExtResource( 6 )
+
+[node name="Sprite" type="Sprite" parent="falling_platform2"]
+texture = ExtResource( 4 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="falling_platform2"]
+position = Vector2( 0, -14 )
+shape = SubResource( 26 )
+one_way_collision = true
+one_way_collision_margin = 75.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="falling_platform2"]
+anims/RESET = SubResource( 27 )
+anims/shake = ExtResource( 8 )
+
+[node name="reset_timer" type="Timer" parent="falling_platform2"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="falling_platform2"]
+stream = ExtResource( 7 )
+
+[node name="falling_platform3" type="KinematicBody2D" parent="."]
+position = Vector2( -132, 108 )
+collision_layer = 2
+motion/sync_to_physics = true
+script = ExtResource( 6 )
+
+[node name="Sprite" type="Sprite" parent="falling_platform3"]
+texture = ExtResource( 4 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="falling_platform3"]
+position = Vector2( 0, -14 )
+shape = SubResource( 26 )
+one_way_collision = true
+one_way_collision_margin = 77.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="falling_platform3"]
+anims/RESET = SubResource( 7 )
+anims/shake = SubResource( 8 )
+
+[node name="reset_timer" type="Timer" parent="falling_platform3"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="falling_platform3"]
+stream = ExtResource( 7 )
+
+[node name="Summon_bats_Area" type="Area2D" parent="."]
+position = Vector2( -7, -36 )
+collision_layer = 512
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Summon_bats_Area"]
+position = Vector2( 13.5, 66.5 )
+shape = SubResource( 28 )
+
+[node name="Player" parent="." instance=ExtResource( 2 )]
+position = Vector2( -124, 118 )
+
+[node name="Door" parent="." instance=ExtResource( 10 )]
+position = Vector2( 170, 117 )
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource( 29 )
+
+[connection signal="animation_finished" from="falling_platform/AnimationPlayer" to="falling_platform" method="_on_AnimationPlayer_animation_finished"]
+[connection signal="timeout" from="falling_platform/reset_timer" to="falling_platform" method="_on_reset_timer_timeout"]
+[connection signal="animation_finished" from="falling_platform2/AnimationPlayer" to="falling_platform2" method="_on_AnimationPlayer_animation_finished"]
+[connection signal="timeout" from="falling_platform2/reset_timer" to="falling_platform2" method="_on_reset_timer_timeout"]
+[connection signal="animation_finished" from="falling_platform3/AnimationPlayer" to="falling_platform3" method="_on_AnimationPlayer_animation_finished"]
+[connection signal="timeout" from="falling_platform3/reset_timer" to="falling_platform3" method="_on_reset_timer_timeout"]
+[connection signal="body_entered" from="Summon_bats_Area" to="enemy_knight" method="_on_Summon_bats_Area_body_entered"]
+[connection signal="body_exited" from="Summon_bats_Area" to="enemy_knight" method="_on_Summon_bats_Area_body_exited"]

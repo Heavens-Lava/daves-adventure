@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://Sprites and Animations/hud/right.png" type="Texture" id=1]
+[ext_resource path="res://Sprites and Animations/hud/left.png" type="Texture" id=2]
+[ext_resource path="res://Sprites and Animations/hud/dash_button.png" type="Texture" id=3]
+[ext_resource path="res://Sprites and Animations/hud/attack.png" type="Texture" id=4]
+[ext_resource path="res://Scripts/MobileControls.gd" type="Script" id=5]
+[ext_resource path="res://Sprites and Animations/hud/pause2.png" type="Texture" id=6]
+[ext_resource path="res://dash_meter.tscn" type="PackedScene" id=7]
+
+[sub_resource type="AnimatedTexture" id=1]
+
+[node name="ButtonControls" type="CanvasLayer"]
+script = ExtResource( 5 )
+
+[node name="dash_meter" parent="." instance=ExtResource( 7 )]
+modulate = Color( 0.945098, 0.666667, 0.0784314, 1 )
+position = Vector2( 718, 49 )
+
+[node name="fullscreen_jump3" type="TouchScreenButton" parent="."]
+modulate = Color( 1, 1, 1, 0 )
+position = Vector2( 149, -4 )
+scale = Vector2( 1111, 116 )
+z_index = -1
+normal = SubResource( 1 )
+action = "jump"
+
+[node name="fullscreen_jump2" type="TouchScreenButton" parent="."]
+modulate = Color( 1, 1, 1, 0 )
+position = Vector2( 410, 428 )
+scale = Vector2( 458, 174 )
+z_index = -1
+normal = SubResource( 1 )
+action = "jump"
+
+[node name="fullscreen_jump" type="TouchScreenButton" parent="."]
+modulate = Color( 1, 1, 1, 0 )
+position = Vector2( -12, 110 )
+scale = Vector2( 1273, 314 )
+z_index = -1
+normal = SubResource( 1 )
+action = "jump"
+
+[node name="attack" type="TouchScreenButton" parent="."]
+position = Vector2( 1074, 416 )
+scale = Vector2( 0.409091, 0.558594 )
+normal = ExtResource( 4 )
+action = "shoot_bow"
+
+[node name="pause" type="TouchScreenButton" parent="."]
+position = Vector2( 27, 16 )
+normal = ExtResource( 6 )
+action = "ui_cancel"
+
+[node name="left" type="TouchScreenButton" parent="."]
+position = Vector2( 104, 441 )
+scale = Vector2( 1.28302, 1.40244 )
+normal = ExtResource( 2 )
+action = "left"
+
+[node name="right" type="TouchScreenButton" parent="."]
+position = Vector2( 244, 438 )
+scale = Vector2( 1.29245, 1.35366 )
+normal = ExtResource( 1 )
+action = "right"
+
+[node name="dash" type="TouchScreenButton" parent="."]
+position = Vector2( 909, 431 )
+scale = Vector2( 1.05469, 1.05469 )
+normal = ExtResource( 3 )
+action = "dash"

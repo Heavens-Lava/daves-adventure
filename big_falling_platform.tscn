@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://big_falling_platform.gd" type="Script" id=1]
+[ext_resource path="res://Sprites and Animations/thin platform closed 1-export.png" type="Texture" id=2]
+[ext_resource path="res://Music/Footsteps.wav" type="AudioStream" id=3]
+
+[sub_resource type="RectangleShape2D" id=7]
+extents = Vector2( 48, 2 )
+
+[sub_resource type="Animation" id=8]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 470, 211 ) ]
+}
+
+[sub_resource type="Animation" id=9]
+resource_name = "shake"
+length = 0.7
+step = 0.05
+tracks/0/type = "value"
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1, 0.15, 0.2, 0.25 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 470, 211 ), Vector2( 466, 211 ), Vector2( 474, 211 ), Vector2( 466, 211 ), Vector2( 474, 211 ), Vector2( 470, 211 ) ]
+}
+
+[node name="big_falling_platform" type="KinematicBody2D"]
+position = Vector2( 470, 211 )
+script = ExtResource( 1 )
+
+[node name="Sprite" type="Sprite" parent="."]
+texture = ExtResource( 2 )
+
+[node name="Sprite2" type="Sprite" parent="."]
+position = Vector2( 32, 0 )
+texture = ExtResource( 2 )
+
+[node name="Sprite3" type="Sprite" parent="."]
+position = Vector2( -32, 0 )
+texture = ExtResource( 2 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -14 )
+shape = SubResource( 7 )
+
+[node name="reset_timer" type="Timer" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../reset_timer")
+anims/RESET = SubResource( 8 )
+anims/shake = SubResource( 9 )
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 3 )
+
+[connection signal="timeout" from="reset_timer" to="." method="_on_reset_timer_timeout"]

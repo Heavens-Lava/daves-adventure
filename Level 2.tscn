@@ -1,0 +1,130 @@
+[gd_scene load_steps=18 format=2]
+
+[ext_resource path="res://TileMap.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://fallzone.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Door.tscn" type="PackedScene" id=4]
+[ext_resource path="res://Key.tscn" type="PackedScene" id=5]
+[ext_resource path="res://Level 3.tscn" type="PackedScene" id=6]
+[ext_resource path="res://skeleton.tscn" type="PackedScene" id=7]
+[ext_resource path="res://sprawler.tscn" type="PackedScene" id=8]
+[ext_resource path="res://player_bow.tscn" type="PackedScene" id=9]
+[ext_resource path="res://crates.tscn" type="PackedScene" id=10]
+[ext_resource path="res://Scripts/Level 2.gd" type="Script" id=11]
+[ext_resource path="res://GreenChicken.tscn" type="PackedScene" id=12]
+[ext_resource path="res://Torch.tscn" type="PackedScene" id=13]
+[ext_resource path="res://Sprites and Animations/building background objects/chains.png" type="Texture" id=14]
+[ext_resource path="res://LevelTransitionScreen.tscn" type="PackedScene" id=15]
+[ext_resource path="res://DustCloudParticles.tscn" type="PackedScene" id=16]
+
+[sub_resource type="Environment" id=1]
+background_mode = 4
+glow_enabled = true
+glow_hdr_threshold = 1.5
+glow_high_quality = true
+
+[node name="Level 2" type="Node2D"]
+position = Vector2( -29, 82 )
+script = ExtResource( 11 )
+
+[node name="TileMap2" parent="." instance=ExtResource( 1 )]
+tile_data = PoolIntArray( -458741, 536870921, 0, -458740, 536870921, 0, -458739, 536870921, 0, -458738, 536870921, 0, -458737, 536870921, 0, -458736, 536870921, 0, -458735, 536870921, 0, -393215, 536870921, 0, -393214, 536870921, 0, -393213, 536870921, 0, -393212, 536870921, 0, -393211, 536870921, 0, -393210, 536870921, 0, -393209, 536870921, 0, -393208, 536870921, 0, -393207, 536870921, 0, -393206, 536870921, 0, -393205, 536870921, 0, -393204, 536870921, 0, -393203, 536870921, 0, -393202, 536870921, 0, -393201, 536870921, 0, -393200, 536870921, 0, -393199, 536870921, 0, -327679, 536870921, 0, -327678, 536870921, 0, -327677, 536870921, 0, -327676, 536870921, 0, -327675, 536870921, 0, -327674, 536870921, 0, -327673, 536870921, 0, -327672, 536870921, 0, -327671, 536870921, 0, -327670, 536870921, 0, -327669, 536870921, 0, -327668, 536870921, 0, -327667, 536870921, 0, -327666, 536870921, 0, -327665, 536870921, 0, -327664, 536870921, 0, -327663, 536870921, 0, -262143, 536870921, 0, -262142, 536870921, 0, -262141, 536870921, 0, -262140, 536870921, 0, -262139, 536870921, 0, -262138, 536870921, 0, -262137, 536870921, 0, -262136, 536870921, 0, -262135, 536870921, 0, -262134, 536870921, 0, -262133, 536870921, 0, -262132, 536870921, 0, -262131, 536870921, 0, -262130, 536870921, 0, -262129, 536870921, 0, -262128, 536870921, 0, -262127, 536870921, 0, -196607, 536870921, 0, -196606, 536870921, 0, -196605, 536870921, 0, -196604, 536870921, 0, -196603, 536870921, 0, -196602, 536870921, 0, -196601, 536870921, 0, -196600, 536870921, 0, -196599, 536870921, 0, -196598, 536870921, 0, -196597, 536870921, 0, -196596, 536870921, 0, -196595, 536870921, 0, -196594, 536870921, 0, -196593, 536870921, 0, -196592, 536870921, 0, -196591, 536870921, 0, -131071, 536870921, 0, -131070, 536870921, 0, -131069, 536870921, 0, -131068, 536870921, 0, -131067, 536870921, 0, -131066, 536870921, 0, -131065, 536870921, 0, -131064, 536870921, 0, -131063, 536870921, 0, -131062, 536870921, 0, -131061, 536870921, 0, -131060, 536870921, 0, -131059, 536870921, 0, -131058, 536870921, 0, -131057, 536870921, 0, -131056, 536870921, 0, -131055, 536870921, 0, -9, 536870921, 0, -8, 536870921, 0, -7, 536870921, 0, -6, 536870921, 0, -5, 536870921, 0, -4, 536870921, 0, -3, 536870921, 0, -2, 536870921, 0, -1, 536870921, 0, -65536, 536870921, 0, -65535, 536870921, 0, -65534, 536870921, 0, -65533, 536870921, 0, -65532, 536870921, 0, -65531, 536870921, 0, -65530, 536870921, 0, -65529, 536870921, 0, -65528, 536870921, 0, -65527, 536870921, 0, -65526, 536870921, 0, -65525, 536870921, 0, -65524, 536870921, 0, -65523, 536870921, 0, -65522, 536870921, 0, -65521, 536870921, 0, -65520, 536870921, 0, -65519, 536870921, 0, 65527, 536870921, 0, 65528, 536870921, 0, 65529, 536870921, 0, 65530, 536870921, 0, 65531, 536870921, 0, 65532, 536870921, 0, 65533, 536870921, 0, 65534, 536870921, 0, 65535, 536870921, 0, 0, 536870921, 0, 1, 536870921, 0, 2, 536870921, 0, 3, 536870921, 0, 4, 536870921, 0, 5, 536870921, 0, 6, 536870921, 0, 7, 536870921, 0, 8, 536870921, 0, 9, 536870921, 0, 10, 536870921, 0, 11, 536870921, 0, 12, 536870921, 0, 13, 536870921, 0, 14, 536870921, 0, 15, 536870921, 0, 16, 536870921, 0, 17, 536870921, 0, 65538, 536870921, 0, 65539, 536870921, 0, 65540, 536870921, 0, 65541, 536870921, 0, 65542, 536870921, 0, 65543, 536870921, 0, 65544, 536870921, 0, 65545, 536870921, 0, 65546, 536870921, 0, 65547, 536870921, 0, 65548, 536870921, 0, 65549, 536870921, 0, 65550, 536870921, 0, 65551, 536870921, 0, 65552, 536870921, 0, 65553, 536870921, 0, 131073, 6, 0, 131074, 536870921, 0, 131075, 536870921, 0, 131076, 536870921, 0, 131077, 536870921, 0, 131078, 536870921, 0, 131079, 536870921, 0, 131080, 536870921, 0, 131081, 536870921, 0, 131082, 536870921, 0, 131083, 536870921, 0, 131084, 536870921, 0, 131085, 536870921, 0, 131086, 536870921, 0, 131087, 536870921, 0, 131088, 536870921, 0, 131089, 536870921, 0 )
+
+[node name="TileMap3" parent="." instance=ExtResource( 1 )]
+tile_data = PoolIntArray( -458740, 1610612750, 0, -458735, 1610612749, 0, -393214, 1610612750, 0, -393201, 536870924, 0, -262135, 536870924, 0 )
+
+[node name="TileMap" parent="." instance=ExtResource( 1 )]
+show_collision = false
+collision_mask = 121
+tile_data = PoolIntArray( -524278, 1073741839, 0, -524277, 1073741834, 0, -524276, 1073741834, 0, -524275, 1073741834, 0, -524274, 1073741834, 0, -524273, 1073741834, 0, -524272, 1073741834, 0, -524271, 1073741834, 0, -524270, 1610612751, 0, -458752, 1073741839, 0, -458751, 1073741834, 0, -458750, 1073741834, 0, -458749, 1073741834, 0, -458748, 1073741834, 0, -458747, 1073741834, 0, -458746, 1073741834, 0, -458745, 1073741834, 0, -458744, 1073741834, 0, -458743, 1073741834, 0, -458742, 1073741840, 0, -458734, 1610612742, 0, -393216, 1073741830, 0, -393198, 1610612742, 0, -327680, 1073741830, 0, -327676, 11, 0, -327675, 11, 0, -327674, 11, 0, -327673, 11, 0, -327672, 11, 0, -327671, 11, 0, -327662, 1610612742, 0, -262144, 1073741830, 0, -262143, 11, 0, -262142, 11, 0, -262133, 9, 0, -262131, 11, 0, -262130, 11, 0, -262129, 11, 0, -262126, 1610612742, 0, -131077, 1073741839, 0, -131076, 1073741834, 0, -131075, 1073741834, 0, -131074, 1073741834, 0, -131073, 1073741834, 0, -196608, 1073741840, 0, -196605, 11, 0, -196595, 11, 0, -196594, 11, 0, -196593, 11, 0, -196592, 11, 0, -196590, 1610612742, 0, -65546, 1073741839, 0, -65545, 1073741834, 0, -65544, 1073741834, 0, -65543, 1073741834, 0, -65542, 1073741834, 0, -65541, 1073741840, 0, -65540, 1073741833, 0, -65539, 1073741833, 0, -65538, 1073741833, 0, -65537, 1073741833, 0, -131072, 1073741833, 0, -131068, 11, 0, -131067, 11, 0, -131066, 11, 0, -131065, 11, 0, -131064, 11, 0, -131063, 11, 0, -131062, 11, 0, -131061, 11, 0, -131060, 11, 0, -131059, 11, 0, -131054, 1610612742, 0, -10, 6, 0, -65534, 11, 0, -65518, 1610612742, 0, 65526, 6, 0, 3, 11, 0, 18, 1610612742, 0, 131062, 15, 0, 131063, 10, 0, 131064, 10, 0, 131065, 10, 0, 131066, 10, 0, 131067, 10, 0, 131068, 10, 0, 131069, 10, 0, 131070, 10, 0, 131071, 10, 0, 65536, 10, 0, 65537, 16, 0, 65554, 1610612742, 0, 131090, 1610612742, 0, 196609, 15, 0, 196610, 536870922, 0, 196611, 536870922, 0, 196612, 536870922, 0, 196613, 536870922, 0, 196614, 536870922, 0, 196615, 536870922, 0, 196616, 536870922, 0, 196617, 536870922, 0, 196618, 536870922, 0, 196619, 536870922, 0, 196620, 536870922, 0, 196621, 536870922, 0, 196622, 536870922, 0, 196623, 536870922, 0, 196624, 536870922, 0, 196625, 536870922, 0, 196626, 536870927, 0 )
+
+[node name="crates" parent="." instance=ExtResource( 10 )]
+position = Vector2( 433, -137 )
+
+[node name="Key" parent="." instance=ExtResource( 5 )]
+position = Vector2( 432, -179 )
+
+[node name="player_bow" parent="." instance=ExtResource( 9 )]
+position = Vector2( 44, -136 )
+
+[node name="Door" parent="." instance=ExtResource( 4 )]
+position = Vector2( 279, -171 )
+target_scene = ExtResource( 6 )
+
+[node name="fallzone" parent="." instance=ExtResource( 3 )]
+position = Vector2( 254, 96 )
+
+[node name="Player" parent="." instance=ExtResource( 2 )]
+position = Vector2( -261, 22 )
+
+[node name="sprawler" parent="." instance=ExtResource( 8 )]
+position = Vector2( 217, -78 )
+
+[node name="sprawler2" parent="." instance=ExtResource( 8 )]
+position = Vector2( 425, -78 )
+
+[node name="skeleton2" parent="." instance=ExtResource( 7 )]
+position = Vector2( 255, -172 )
+
+[node name="GreenChicken" parent="." instance=ExtResource( 12 )]
+position = Vector2( -28, 24 )
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color( 0.968627, 0.933333, 0.933333, 1 )
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource( 1 )
+
+[node name="Torch" parent="." instance=ExtResource( 13 )]
+position = Vector2( -137, 4 )
+
+[node name="ParallaxForeground" type="ParallaxBackground" parent="."]
+layer = 2
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxForeground"]
+motion_scale = Vector2( 1.125, 1 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxForeground/ParallaxLayer3"]
+modulate = Color( 0.792157, 0.784314, 0.784314, 1 )
+position = Vector2( -116, -21 )
+rotation = 0.0715585
+scale = Vector2( 1.3, 1.4 )
+texture = ExtResource( 14 )
+centered = false
+
+[node name="DustCloudParticles" parent="ParallaxForeground/ParallaxLayer3" instance=ExtResource( 16 )]
+modulate = Color( 2, 2, 2, 0.62 )
+position = Vector2( 339, -63 )
+z_index = 4
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxForeground"]
+motion_scale = Vector2( 1.5, 1 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxForeground/ParallaxLayer"]
+modulate = Color( 0.631373, 0.615686, 0.615686, 1 )
+position = Vector2( -273, -15 )
+rotation = -0.0733038
+scale = Vector2( 1.5, 1.6 )
+texture = ExtResource( 14 )
+centered = false
+
+[node name="DustCloudParticles" parent="ParallaxForeground/ParallaxLayer" instance=ExtResource( 16 )]
+modulate = Color( 2, 2, 2, 0.62 )
+position = Vector2( -281, 78 )
+z_index = 4
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxForeground"]
+motion_scale = Vector2( 2, 2 )
+motion_mirroring = Vector2( 1250, 600 )
+
+[node name="DustCloudParticles" parent="ParallaxForeground/ParallaxLayer2" instance=ExtResource( 16 )]
+modulate = Color( 2, 2, 2, 0.62 )
+position = Vector2( 90, 65 )
+z_index = 4
+
+[node name="Torch2" parent="." instance=ExtResource( 13 )]
+position = Vector2( 91, -157 )
+
+[node name="LevelTransitionScreen" parent="." instance=ExtResource( 15 )]
+visible = false
+position = Vector2( -165, -2 )

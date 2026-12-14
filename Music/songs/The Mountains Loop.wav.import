@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/The Mountains Loop.wav-fcf20d29503a97884a12a40f23428a9e.sample"
+
+[deps]
+
+source_file="res://Music/songs/The Mountains Loop.wav"
+dest_files=[ "res://.import/The Mountains Loop.wav-fcf20d29503a97884a12a40f23428a9e.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/Skeleton_Multiple_v4_wav.wav-0670a41baaf617a7f5bd73b9eb68a2ad.sample"
+
+[deps]
+
+source_file="res://Music/Skeleton_Multiple_v4_wav.wav"
+dest_files=[ "res://.import/Skeleton_Multiple_v4_wav.wav-0670a41baaf617a7f5bd73b9eb68a2ad.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

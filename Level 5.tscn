@@ -1,0 +1,460 @@
+[gd_scene load_steps=31 format=2]
+
+[ext_resource path="res://TileMap.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Scripts/Lever_Gate.gd" type="Script" id=3]
+[ext_resource path="res://Area_Trigger.tscn" type="PackedScene" id=4]
+[ext_resource path="res://skeleton_wizard.tscn" type="PackedScene" id=5]
+[ext_resource path="res://Sprites and Animations/building background objects/gate door2.png" type="Texture" id=6]
+[ext_resource path="res://DialogBox.tscn" type="PackedScene" id=7]
+[ext_resource path="res://Level 5.gd" type="Script" id=8]
+[ext_resource path="res://SceneCamera.gd" type="Script" id=9]
+[ext_resource path="res://Sprites and Animations/thin platform closed 1-export.png" type="Texture" id=10]
+[ext_resource path="res://Scripts/moving platform.gd" type="Script" id=11]
+[ext_resource path="res://Lever_Gate.tscn" type="PackedScene" id=12]
+[ext_resource path="res://Level 6.tscn" type="PackedScene" id=13]
+[ext_resource path="res://Door.tscn" type="PackedScene" id=14]
+[ext_resource path="res://Key.tscn" type="PackedScene" id=15]
+[ext_resource path="res://TileMap.tres" type="TileSet" id=16]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 6 ) ],
+"loop": true,
+"name": "closed",
+"speed": 5.0
+} ]
+
+[sub_resource type="RectangleShape2D" id=35]
+extents = Vector2( 16, 32 )
+
+[sub_resource type="Animation" id=3]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=4]
+resource_name = "closed"
+tracks/0/type = "value"
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, -64 ), Vector2( 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=5]
+resource_name = "idle"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=6]
+resource_name = "opened"
+tracks/0/type = "value"
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ), Vector2( 0, -64 ) ]
+}
+
+[sub_resource type="Animation" id=7]
+resource_name = "Boss_Scene"
+length = 9.0
+tracks/0/type = "method"
+tracks/0/path = NodePath("skeleton_wizard")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 7.5, 8.6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"values": [ {
+"args": [  ],
+"method": "play_intro_animation"
+}, {
+"args": [  ],
+"method": "play_outro_animation"
+}, {
+"args": [  ],
+"method": "reset_skeletons_properties"
+} ]
+}
+tracks/1/type = "method"
+tracks/1/path = NodePath("skeleton_wizard/DialogBox")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 2, 4.1, 6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"values": [ {
+"args": [  ],
+"method": "read_dialog"
+}, {
+"args": [  ],
+"method": "read_dialog"
+}, {
+"args": [  ],
+"method": "read_dialog"
+} ]
+}
+tracks/2/type = "method"
+tracks/2/path = NodePath("Player")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 8.6 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "play_boss_music"
+} ]
+}
+
+[sub_resource type="Animation" id=8]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("skeleton_wizard:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 502, 65 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("skeleton_wizard/DialogBox:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ true ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Player/SceneCamera:current")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ true ]
+}
+
+[sub_resource type="Animation" id=36]
+length = 11.0
+tracks/0/type = "method"
+tracks/0/path = NodePath("skeleton_wizard/DialogBox")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0.3, 1.5, 3.5, 7.5, 9.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"values": [ {
+"args": [  ],
+"method": "read_dialog"
+}, {
+"args": [  ],
+"method": "read_dialog"
+}, {
+"args": [  ],
+"method": "read_dialog"
+}, {
+"args": [  ],
+"method": "read_dialog"
+}, {
+"args": [  ],
+"method": "turn_off_visibility"
+} ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("skeleton_wizard/DialogBox:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/2/type = "method"
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 6 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "stage_2_change_positions"
+} ]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath("skeleton_wizard")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 5, 9.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"values": [ {
+"args": [  ],
+"method": "play_outro_animation"
+}, {
+"args": [  ],
+"method": "change_skeletons_state_to_meteor_shower"
+} ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Player/SceneCamera:current")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/5/type = "method"
+tracks/5/path = NodePath("Player/SceneCamera")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0.2, 6, 10.6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"values": [ {
+"args": [  ],
+"method": "change_scene"
+}, {
+"args": [  ],
+"method": "to_scene_transition_2"
+}, {
+"args": [  ],
+"method": "change_camera_back_to_player_camera"
+} ]
+}
+
+[sub_resource type="RectangleShape2D" id=37]
+extents = Vector2( 16, 2 )
+
+[sub_resource type="Animation" id=39]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 371, -28 ) ]
+}
+
+[sub_resource type="Animation" id=38]
+resource_name = "moving_platform_2"
+length = 4.0
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.4, 2, 2.4 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( -418, 106 ), Vector2( -418, 106 ), Vector2( -418, -100 ), Vector2( -418, -100 ) ]
+}
+
+[sub_resource type="Animation" id=40]
+resource_name = "moving_platform_2"
+length = 4.0
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.5, 2, 2.5 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 371, -28 ), Vector2( 371, -28 ), Vector2( 371, 70 ), Vector2( 371, 70 ) ]
+}
+
+[sub_resource type="Environment" id=41]
+background_mode = 4
+glow_enabled = true
+glow_hdr_threshold = 1.5
+glow_high_quality = true
+
+[node name="Level 5" type="Node2D"]
+script = ExtResource( 8 )
+
+[node name="TileMap2" parent="." instance=ExtResource( 1 )]
+tile_data = PoolIntArray( -786427, 1610612745, 0, -786426, 1610612745, 0, -786425, 1610612745, 0, -786424, 1610612745, 0, -786423, 1610612745, 0, -786422, 1610612745, 0, -786421, 1610612745, 0, -786420, 1610612745, 0, -786419, 1610612745, 0, -786418, 1610612745, 0, -786417, 1610612745, 0, -720891, 536870921, 0, -720890, 536870921, 0, -720889, 536870921, 0, -720888, 536870921, 0, -720887, 536870921, 0, -720886, 536870921, 0, -720885, 536870921, 0, -720884, 536870921, 0, -720883, 536870921, 0, -720882, 536870921, 0, -720881, 536870921, 0, -655355, 9, 0, -655354, 9, 0, -655353, 536870921, 0, -655352, 536870921, 0, -655351, 536870921, 0, -655350, 536870921, 0, -655349, 536870921, 0, -655348, 536870921, 0, -655347, 536870921, 0, -655346, 536870921, 0, -655345, 536870921, 0, -589819, 9, 0, -589818, 9, 0, -589817, 9, 0, -589816, 9, 0, -589815, 536870921, 0, -589814, 536870921, 0, -589813, 536870921, 0, -589812, 536870921, 0, -589811, 536870921, 0, -589810, 9, 0, -589809, 9, 0, -524283, 9, 0, -524282, 9, 0, -524281, 9, 0, -524280, 9, 0, -524279, 9, 0, -524278, 9, 0, -524277, 536870921, 0, -524276, 9, 0, -524275, 9, 0, -524274, 9, 0, -524273, 9, 0, -458747, 9, 0, -458746, 9, 0, -458745, 9, 0, -458744, 9, 0, -458743, 9, 0, -458742, 9, 0, -458741, 9, 0, -458740, 9, 0, -458739, 9, 0, -458738, 9, 0, -458737, 9, 0, -393211, 9, 0, -393210, 9, 0, -393209, 9, 0, -393208, 9, 0, -393207, 9, 0, -393206, 9, 0, -393205, 9, 0, -393204, 9, 0, -393203, 9, 0, -393202, 9, 0, -393201, 9, 0, -327675, 9, 0, -327674, 9, 0, -327673, 9, 0, -327672, 9, 0, -327671, 9, 0, -327670, 9, 0, -327669, 9, 0, -327668, 9, 0, -327667, 9, 0, -327666, 9, 0, -327665, 9, 0, -262139, 9, 0, -262138, 9, 0, -262137, 9, 0, -262136, 9, 0, -262135, 9, 0, -262134, 9, 0, -262133, 9, 0, -262132, 9, 0, -262131, 9, 0, -262130, 9, 0, -262129, 9, 0, -196603, 9, 0, -196602, 9, 0, -196601, 9, 0, -196600, 9, 0, -196599, 9, 0, -196598, 9, 0, -196597, 9, 0, -196596, 9, 0, -196595, 9, 0, -196594, 9, 0, -196593, 9, 0, -131067, 9, 0, -131066, 9, 0, -131065, 9, 0, -131064, 9, 0, -131063, 9, 0, -131062, 9, 0, -131061, 9, 0, -131060, 9, 0, -131059, 9, 0, -131058, 9, 0, -131057, 9, 0, -65531, 9, 0, -65530, 9, 0, -65529, 9, 0, -65528, 9, 0, -65527, 9, 0, -65526, 9, 0, -65525, 9, 0, -65524, 9, 0, -65523, 9, 0, -65522, 9, 0, -65521, 9, 0, 5, 9, 0, 6, 9, 0, 7, 9, 0, 8, 9, 0, 9, 9, 0, 10, 9, 0, 11, 9, 0, 12, 9, 0, 13, 9, 0, 14, 9, 0, 15, 9, 0, 131065, 9, 0, 131066, 9, 0, 131067, 9, 0, 131068, 9, 0, 131069, 9, 0, 131070, 9, 0, 131071, 9, 0, 65536, 9, 0, 65537, 9, 0, 65538, 9, 0, 65539, 9, 0, 65540, 9, 0, 65541, 9, 0, 65542, 9, 0, 65543, 9, 0, 65544, 9, 0, 65545, 9, 0, 65546, 9, 0, 65547, 9, 0, 65548, 9, 0, 65549, 9, 0, 65550, 9, 0, 65551, 9, 0, 196601, 9, 0, 196602, 9, 0, 196603, 9, 0, 196604, 9, 0, 196605, 9, 0, 196606, 9, 0, 196607, 9, 0, 131072, 9, 0, 131073, 9, 0, 131074, 9, 0, 131075, 9, 0, 131076, 9, 0, 131077, 9, 0, 131078, 9, 0, 131079, 9, 0, 131080, 9, 0, 131081, 9, 0, 131082, 9, 0, 131083, 9, 0, 131084, 9, 0, 131085, 9, 0, 131086, 9, 0, 131087, 9, 0 )
+
+[node name="stage_2_tilemap" type="TileMap" parent="."]
+tile_set = ExtResource( 16 )
+cell_size = Vector2( 32, 32 )
+show_collision = true
+collision_layer = 2
+collision_mask = 1137
+format = 1
+tile_data = PoolIntArray( -589817, 536870930, 0, -589815, 536870930, 0, -589814, 536870930, 0, -589813, 536870930, 0, -589812, 536870930, 0, -589811, 536870930, 0, -589810, 536870930, 0, -589809, 536870930, 0, -524280, 536870930, 0, -458743, 18, 0, -393208, 536870930, 0, -327674, 536870930, 0, -262136, 536870930, 0, -262132, 536870930, 0, -262131, 536870930, 0, -196598, 536870930, 0, -196594, 536870930, 0, -131057, 536870930, 0, -65523, 536870930, 0 )
+
+[node name="TileMap" parent="." instance=ExtResource( 1 )]
+tile_data = PoolIntArray( -851964, 1073741839, 0, -851963, 1073741834, 0, -851962, 1073741834, 0, -851961, 1073741834, 0, -851960, 1073741834, 0, -851959, 1073741834, 0, -851958, 1073741834, 0, -851957, 1073741834, 0, -851956, 1073741834, 0, -851955, 1073741834, 0, -851954, 1073741834, 0, -851953, 1073741834, 0, -851952, 1610612751, 0, -786428, 6, 0, -786416, 1610612752, 0, -786415, 1073741834, 0, -786414, 1073741834, 0, -786413, 1073741834, 0, -786412, 1073741834, 0, -786411, 1073741834, 0, -786410, 1073741834, 0, -786409, 1610612751, 0, -720892, 6, 0, -720880, 536870921, 0, -720879, 536870921, 0, -720878, 536870921, 0, -720877, 536870921, 0, -720876, 536870921, 0, -720875, 536870921, 0, -720874, 536870921, 0, -720873, 1610612742, 0, -655356, 1073741830, 0, -655344, 536870921, 0, -655343, 536870921, 0, -655342, 536870921, 0, -655341, 536870921, 0, -655340, 536870921, 0, -655339, 536870921, 0, -655338, 536870921, 0, -655337, 1610612742, 0, -589820, 1073741830, 0, -589808, 536870928, 0, -589807, 10, 0, -589806, 10, 0, -589805, 10, 0, -589804, 10, 0, -589803, 10, 0, -589802, 10, 0, -589801, 536870927, 0, -524284, 1073741830, 0, -524272, 536870918, 0, -458748, 1073741830, 0, -458736, 536870918, 0, -393212, 1073741830, 0, -393200, 536870918, 0, -327676, 1073741830, 0, -327664, 536870918, 0, -262140, 1073741830, 0, -262128, 536870918, 0, -196604, 1073741830, 0, -196592, 536870918, 0, -131068, 1073741830, 0, -131056, 536870918, 0, -65532, 1073741830, 0, -65520, 536870918, 0, 65528, 6, 0, 65529, 1610612746, 0, 65530, 1610612746, 0, 65531, 1610612746, 0, 65532, 1610612746, 0, 65533, 1610612746, 0, 65534, 1610612746, 0, 65535, 1610612746, 0, 0, 1610612746, 0, 1, 1610612746, 0, 2, 1073741834, 0, 3, 1073741834, 0, 4, 1073741840, 0, 16, 536870918, 0, 131064, 6, 0, 65552, 536870918, 0, 196600, 6, 0, 131088, 536870918, 0, 262136, 6, 0, 262137, 536870922, 0, 262138, 536870922, 0, 262139, 536870922, 0, 262140, 536870922, 0, 262141, 536870922, 0, 262142, 536870922, 0, 262143, 536870922, 0, 196608, 536870922, 0, 196609, 536870922, 0, 196610, 536870922, 0, 196611, 536870922, 0, 196612, 10, 0, 196613, 536870922, 0, 196614, 536870922, 0, 196615, 536870922, 0, 196616, 536870922, 0, 196617, 536870922, 0, 196618, 536870922, 0, 196619, 536870922, 0, 196620, 536870922, 0, 196621, 536870922, 0, 196622, 536870922, 0, 196623, 536870922, 0, 196624, 536870927, 0 )
+
+[node name="Area_Trigger" parent="." instance=ExtResource( 4 )]
+position = Vector2( 227, 62 )
+
+[node name="Lever_gate_position" type="Node2D" parent="."]
+position = Vector2( 143, 63 )
+
+[node name="Lever_Gate" type="StaticBody2D" parent="Lever_gate_position"]
+script = ExtResource( 3 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="Lever_gate_position/Lever_Gate"]
+frames = SubResource( 1 )
+animation = "closed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lever_gate_position/Lever_Gate"]
+shape = SubResource( 35 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Lever_gate_position/Lever_Gate"]
+root_node = NodePath("../CollisionShape2D")
+playback_speed = 3.0
+anims/RESET = SubResource( 3 )
+anims/closed = SubResource( 4 )
+anims/idle = SubResource( 5 )
+anims/opened = SubResource( 6 )
+
+[node name="skeleton_wizard" parent="." instance=ExtResource( 5 )]
+position = Vector2( 502, 65 )
+
+[node name="DialogBox" parent="skeleton_wizard" instance=ExtResource( 7 )]
+margin_left = -24.0
+margin_top = -41.0
+margin_right = -24.0
+margin_bottom = -41.0
+
+[node name="ScenePlayer" type="AnimationPlayer" parent="."]
+anims/Boss_Scene = SubResource( 7 )
+anims/RESET = SubResource( 8 )
+anims/stage_2 = SubResource( 36 )
+
+[node name="Player" parent="." instance=ExtResource( 2 )]
+position = Vector2( -79, 85 )
+
+[node name="SceneCamera" type="Camera2D" parent="Player"]
+current = true
+zoom = Vector2( 0.25, 0.25 )
+limit_left = -350
+limit_bottom = 150
+smoothing_enabled = true
+smoothing_speed = 4.0
+drag_margin_left = 0.15
+drag_margin_top = 0.1
+drag_margin_right = 0.0
+drag_margin_bottom = 0.1
+script = ExtResource( 9 )
+
+[node name="moving platform" type="KinematicBody2D" parent="."]
+position = Vector2( 371, -28 )
+collision_layer = 2
+motion/sync_to_physics = true
+script = ExtResource( 11 )
+
+[node name="Sprite" type="Sprite" parent="moving platform"]
+position = Vector2( 0, 12 )
+texture = ExtResource( 10 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="moving platform"]
+position = Vector2( 0, -2 )
+shape = SubResource( 37 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="moving platform"]
+playback_process_mode = 0
+anims/RESET = SubResource( 39 )
+anims/moving_platform_1 = SubResource( 38 )
+anims/moving_platform_2 = SubResource( 40 )
+
+[node name="Key" parent="." instance=ExtResource( 15 )]
+position = Vector2( 576, -309 )
+
+[node name="Door" parent="." instance=ExtResource( 14 )]
+position = Vector2( 715, -300 )
+target_scene = ExtResource( 13 )
+
+[node name="Lever_gate_2" type="Node2D" parent="."]
+position = Vector2( 528, -320 )
+
+[node name="Lever_Gate" parent="Lever_gate_2" instance=ExtResource( 12 )]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource( 41 )
+
+[connection signal="PlayerEntered" from="Area_Trigger" to="Lever_gate_position/Lever_Gate" method="_on_Area_Trigger_PlayerEntered"]
+[connection signal="ready_triggered_objects" from="Area_Trigger" to="Lever_gate_position/Lever_Gate" method="_on_Area_Trigger_ready_triggered_objects"]
+[connection signal="triggered" from="Area_Trigger" to="skeleton_wizard" method="_on_Area_Trigger_triggered"]

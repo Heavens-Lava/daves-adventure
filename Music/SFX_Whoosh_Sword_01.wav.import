@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/SFX_Whoosh_Sword_01.wav-de2f88859108476c52570dbd11063c0e.sample"
+
+[deps]
+
+source_file="res://Music/SFX_Whoosh_Sword_01.wav"
+dest_files=[ "res://.import/SFX_Whoosh_Sword_01.wav-de2f88859108476c52570dbd11063c0e.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

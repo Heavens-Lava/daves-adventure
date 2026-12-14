@@ -1,0 +1,72 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Sprites and Animations/traps and switches/swinging pendulum edit.png" type="Texture" id=1]
+[ext_resource path="res://Scripts/swinging pendulum.gd" type="Script" id=2]
+
+[sub_resource type="Animation" id=1]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ -102.1 ]
+}
+
+[sub_resource type="Animation" id=3]
+resource_name = "swing and relift"
+length = 3.2
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.6, 1, 1.4, 3.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ -101.2, -101.2, 103.1, 103.1, -101.2 ]
+}
+
+[sub_resource type="Animation" id=2]
+resource_name = "swinging"
+length = 2.0
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ -102.1, 102.2, -102.1 ]
+}
+
+[node name="swinging pendulum" type="Area2D"]
+rotation = -1.78198
+script = ExtResource( 2 )
+
+[node name="Sprite" type="Sprite" parent="."]
+position = Vector2( -0.305429, 34.9987 )
+texture = ExtResource( 1 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/RESET = SubResource( 1 )
+"anims/swing and relift" = SubResource( 3 )
+anims/swinging = SubResource( 2 )
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2( -0.305429, 34.9987 )
+polygon = PoolVector2Array( 22, 5, 23, 13, 20, 21, 11, 28, 4, 31, -4, 31, -13, 28, -18, 22, -22, 14, -23, 8, -22, 5, -18, 11, -9, 15, -6, 15, -5, 10, -3, 5, -2, 3, -2, -26, -2, -28, -4, -29, -4, -35, 4, -35, 4, -29, 2, -28, 2, 3, 3, 5, 4, 10, 7, 15, 18, 10 )
+
+[connection signal="body_entered" from="." to="." method="_on_swinging_pendulum_body_entered"]

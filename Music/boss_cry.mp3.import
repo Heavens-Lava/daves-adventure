@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/boss_cry.mp3-eba07673bea0ba45334594615ec27a2f.mp3str"
+
+[deps]
+
+source_file="res://Music/boss_cry.mp3"
+dest_files=[ "res://.import/boss_cry.mp3-eba07673bea0ba45334594615ec27a2f.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/SFX_Jump_42.wav-f5cbebbe53c8fb300e819d4c661d4cac.sample"
+
+[deps]
+
+source_file="res://Music/SFX_Jump_42.wav"
+dest_files=[ "res://.import/SFX_Jump_42.wav-f5cbebbe53c8fb300e819d4c661d4cac.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

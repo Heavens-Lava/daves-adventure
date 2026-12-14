@@ -1,0 +1,112 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://BackButton.gd" type="Script" id=1]
+[ext_resource path="res://Sprites and Animations/hud/BackButton.png" type="Texture" id=2]
+[ext_resource path="res://Credit_screen.tscn" type="PackedScene" id=3]
+[ext_resource path="res://fonts/LuckiestGuy-Regular.ttf" type="DynamicFontData" id=4]
+[ext_resource path="res://themes/blue round.tres" type="StyleBox" id=5]
+[ext_resource path="res://themes/purple round.tres" type="StyleBox" id=6]
+
+[sub_resource type="DynamicFont" id=1]
+size = 22
+font_data = ExtResource( 4 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 26
+font_data = ExtResource( 4 )
+
+[node name="Credit_screen2" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+margin_right = 1250.0
+margin_bottom = 600.0
+color = Color( 0.188235, 0.337255, 0.733333, 1 )
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+margin_left = 14.0
+margin_top = 15.0
+margin_right = 1238.0
+margin_bottom = 585.0
+rect_pivot_offset = Vector2( 394, 300 )
+color = Color( 0.113725, 0.196078, 0.584314, 1 )
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="."]
+margin_left = 109.0
+margin_top = 15.0
+margin_right = 1115.0
+margin_bottom = 630.0
+custom_fonts/normal_font = SubResource( 1 )
+bbcode_enabled = true
+bbcode_text = "[center]
+Sound Effects from artists on Itch.io
+
+mayragandra.itch.io/homesoundeffects
+
+Contains music ©2021 Retro Indie Josh (https://retroindiejosh.itch.io)
+Licensed under Creative Commons Attribution 4.0 International
+
+https://betadv.itch.io/
+
+Recorded and Designed by: Alan Dalcastagne
+https://alan-dalcastagne.itch.io/dialog-text-sound-effects
+
+https://timbeek.itch.io/royalty-free-music-pack
+
+@jhncrrll_
+https://johncarroll.itch.io/
+itsjohncarroll@gmail.com
+
+Super Dialogue Audio Pack by Dillon Becker. This work is licensed under CC BY 4.0
+https://dillonbecker.itch.io/sdap
+
+
+
+
+"
+text = "
+Sound Effects from artists on Itch.io
+
+mayragandra.itch.io/homesoundeffects
+
+Contains music ©2021 Retro Indie Josh (https://retroindiejosh.itch.io)
+Licensed under Creative Commons Attribution 4.0 International
+
+https://betadv.itch.io/
+
+Recorded and Designed by: Alan Dalcastagne
+https://alan-dalcastagne.itch.io/dialog-text-sound-effects
+
+https://timbeek.itch.io/royalty-free-music-pack
+
+@jhncrrll_
+https://johncarroll.itch.io/
+itsjohncarroll@gmail.com
+
+Super Dialogue Audio Pack by Dillon Becker. This work is licensed under CC BY 4.0
+https://dillonbecker.itch.io/sdap
+
+
+
+
+"
+
+[node name="BackButton" type="Button" parent="."]
+margin_left = 30.0
+margin_top = 481.0
+margin_right = 267.0
+margin_bottom = 571.0
+custom_fonts/font = SubResource( 2 )
+custom_styles/hover = ExtResource( 5 )
+custom_styles/pressed = ExtResource( 5 )
+custom_styles/focus = ExtResource( 5 )
+custom_styles/normal = ExtResource( 6 )
+text = "Back"
+script = ExtResource( 1 )
+previous_scene = ExtResource( 3 )
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="BackButton"]
+position = Vector2( 11, 17 )
+scale = Vector2( 0.523438, 0.460938 )
+normal = ExtResource( 2 )
+
+[connection signal="pressed" from="BackButton" to="BackButton" method="_on_BackButton_pressed"]

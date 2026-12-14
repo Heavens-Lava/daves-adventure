@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Sprites and Animations/lighting and particles/particle-texture-png-5-export.png" type="Texture" id=1]
+
+[sub_resource type="Curve" id=5]
+min_value = -360.0
+max_value = 360.0
+_data = [ Vector2( 0.60453, 214.785 ), 0.0, 0.0, 0, 0, Vector2( 1, 1 ), 0.0, 0.0, 0, 0 ]
+
+[sub_resource type="CurveTexture" id=6]
+curve = SubResource( 5 )
+
+[sub_resource type="Curve" id=2]
+_data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 0.660279, 0.70717 ), 0.0, 0.0, 0, 0 ]
+
+[sub_resource type="CurveTexture" id=3]
+curve = SubResource( 2 )
+
+[sub_resource type="ParticlesMaterial" id=4]
+emission_shape = 2
+emission_box_extents = Vector3( 750, 400, 1 )
+flag_disable_z = true
+gravity = Vector3( 0, 0, 0 )
+initial_velocity = 20.0
+initial_velocity_random = 1.0
+orbit_velocity = 0.0
+orbit_velocity_random = 0.0
+angle = 0.1
+angle_random = 1.0
+angle_curve = SubResource( 6 )
+scale = 0.01
+scale_random = 0.05
+scale_curve = SubResource( 3 )
+color = Color( 0.372549, 0.356863, 0.356863, 1 )
+
+[node name="DustCloudParticles" type="Particles2D"]
+modulate = Color( 0.980392, 0.972549, 0.972549, 0.419608 )
+position = Vector2( 573, 242 )
+amount = 70
+lifetime = 2.0
+preprocess = 2.0
+speed_scale = 0.5
+visibility_rect = Rect2( 0, 0, 1250, 600 )
+process_material = SubResource( 4 )
+texture = ExtResource( 1 )

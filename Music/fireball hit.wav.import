@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/fireball hit.wav-6da09c5edcb1b18c77ba46c5afc05192.sample"
+
+[deps]
+
+source_file="res://Music/fireball hit.wav"
+dest_files=[ "res://.import/fireball hit.wav-6da09c5edcb1b18c77ba46c5afc05192.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

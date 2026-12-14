@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/Try and Solve This Loop.wav-c76ff9069d62b66a80b62c7ed927fd52.sample"
+
+[deps]
+
+source_file="res://Music/songs/Try and Solve This Loop.wav"
+dest_files=[ "res://.import/Try and Solve This Loop.wav-c76ff9069d62b66a80b62c7ed927fd52.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

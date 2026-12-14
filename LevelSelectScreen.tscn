@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://LevelSelectScreen.gd" type="Script" id=1]
+[ext_resource path="res://Level_Select_Button.tscn" type="PackedScene" id=2]
+[ext_resource path="res://fonts/LuckiestGuy-Regular.ttf" type="DynamicFontData" id=3]
+[ext_resource path="res://MainTitleScreen.tscn" type="PackedScene" id=4]
+[ext_resource path="res://BackButton.tscn" type="PackedScene" id=5]
+[ext_resource path="res://themes/selected_button_theme.tres" type="StyleBox" id=6]
+
+[sub_resource type="Theme" id=1]
+
+[sub_resource type="DynamicFont" id=2]
+size = 40
+font_data = ExtResource( 3 )
+
+[node name="LevelSelectScreen" type="Node2D"]
+script = ExtResource( 1 )
+Level_Select_Button = ExtResource( 2 )
+total_levels = 11
+grid = NodePath("Control/VBoxContainer/HBoxContainer/button_grid")
+
+[node name="Control" type="Control" parent="."]
+margin_right = 1250.0
+margin_bottom = 601.0
+theme = SubResource( 1 )
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/VBoxContainer"]
+margin_right = 1250.0
+margin_bottom = 100.0
+rect_min_size = Vector2( 100, 100 )
+custom_fonts/normal_font = SubResource( 2 )
+bbcode_enabled = true
+bbcode_text = "Level Select - Chapter 1
+"
+text = "Level Select - Chapter 1
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer"]
+margin_top = 104.0
+margin_right = 1250.0
+margin_bottom = 604.0
+
+[node name="button_grid" type="GridContainer" parent="Control/VBoxContainer/HBoxContainer"]
+margin_right = 1250.0
+margin_bottom = 500.0
+rect_min_size = Vector2( 1200, 500 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 10
+
+[node name="BackButton" parent="." instance=ExtResource( 5 )]
+margin_left = 34.0
+margin_top = 481.0
+margin_right = 271.0
+margin_bottom = 571.0
+custom_styles/pressed = ExtResource( 6 )
+previous_scene = ExtResource( 4 )

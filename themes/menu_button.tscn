@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://themes/non_selected_theme.tres" type="StyleBox" id=1]
+[ext_resource path="res://themes/selected_button_theme.tres" type="StyleBox" id=2]
+[ext_resource path="res://themes/menu_button.tres" type="StyleBox" id=3]
+[ext_resource path="res://themes/menu_button.gd" type="Script" id=4]
+
+[node name="menu_button" type="Button"]
+margin_right = 179.0
+margin_bottom = 62.0
+custom_styles/hover = ExtResource( 3 )
+custom_styles/pressed = ExtResource( 2 )
+custom_styles/focus = ExtResource( 2 )
+custom_styles/normal = ExtResource( 1 )
+script = ExtResource( 4 )

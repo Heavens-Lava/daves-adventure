@@ -1,0 +1,342 @@
+[gd_scene load_steps=43 format=2]
+
+[ext_resource path="res://Music/songs/The Mountains Loop.wav" type="AudioStream" id=1]
+[ext_resource path="res://KingsThroneTileSet.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Door.tscn" type="PackedScene" id=3]
+[ext_resource path="res://king.tscn" type="PackedScene" id=4]
+[ext_resource path="res://Scripts/Kings Throne Scene.gd" type="Script" id=5]
+[ext_resource path="res://throne.tscn" type="PackedScene" id=6]
+[ext_resource path="res://Music/fireball hit.wav" type="AudioStream" id=7]
+[ext_resource path="res://Music/hurt.wav" type="AudioStream" id=8]
+[ext_resource path="res://Music/jump.wav" type="AudioStream" id=9]
+[ext_resource path="res://shoot.tres" type="Animation" id=10]
+[ext_resource path="res://Sprites and Animations/player/walking animation spritesheet.png" type="Texture" id=11]
+[ext_resource path="res://Sprites and Animations/bow animation finished version sheet-Sheet.png" type="Texture" id=12]
+[ext_resource path="res://Sprites and Animations/player/new idle animation sheet.png" type="Texture" id=13]
+[ext_resource path="res://Scripts/Player_model.gd" type="Script" id=14]
+[ext_resource path="res://Scripts/hit_detection.gd" type="Script" id=15]
+[ext_resource path="res://Music/death.wav" type="AudioStream" id=16]
+[ext_resource path="res://Health_bar.tscn" type="PackedScene" id=17]
+[ext_resource path="res://Scripts/ScenePlayer.gd" type="Script" id=18]
+[ext_resource path="res://Scripts/Scene1Dialog.gd" type="Script" id=19]
+[ext_resource path="res://Sprites and Animations/hud/Dialog Box.png" type="Texture" id=20]
+[ext_resource path="res://fonts/LuckiestGuy-Regular.ttf" type="DynamicFontData" id=21]
+
+[sub_resource type="AtlasTexture" id=7]
+atlas = ExtResource( 13 )
+region = Rect2( 0, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=8]
+atlas = ExtResource( 13 )
+region = Rect2( 20, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=9]
+atlas = ExtResource( 11 )
+region = Rect2( 0, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=10]
+atlas = ExtResource( 11 )
+region = Rect2( 20, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=11]
+atlas = ExtResource( 11 )
+region = Rect2( 40, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=12]
+atlas = ExtResource( 11 )
+region = Rect2( 60, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=13]
+atlas = ExtResource( 11 )
+region = Rect2( 80, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=14]
+atlas = ExtResource( 12 )
+region = Rect2( 0, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=15]
+atlas = ExtResource( 12 )
+region = Rect2( 20, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=16]
+atlas = ExtResource( 12 )
+region = Rect2( 40, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=17]
+atlas = ExtResource( 12 )
+region = Rect2( 60, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=18]
+atlas = ExtResource( 12 )
+region = Rect2( 80, 0, 20, 19 )
+
+[sub_resource type="AtlasTexture" id=19]
+atlas = ExtResource( 12 )
+region = Rect2( 100, 0, 20, 19 )
+
+[sub_resource type="SpriteFrames" id=1]
+resource_name = "res://Player.tscn::14"
+animations = [ {
+"frames": [ SubResource( 7 ), SubResource( 8 ) ],
+"loop": true,
+"name": "idle",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 9 ), SubResource( 10 ), SubResource( 11 ), SubResource( 12 ), SubResource( 13 ) ],
+"loop": true,
+"name": "walking",
+"speed": 10.0
+}, {
+"frames": [ SubResource( 14 ), SubResource( 15 ), SubResource( 16 ), SubResource( 17 ), SubResource( 18 ), SubResource( 19 ) ],
+"loop": true,
+"name": "bow",
+"speed": 12.0
+} ]
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 8, 8.875 )
+
+[sub_resource type="Animation" id=21]
+length = 0.001
+
+[sub_resource type="Animation" id=22]
+resource_name = "damaged"
+tracks/0/type = "value"
+tracks/0/path = NodePath("..:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Color( 0.886275, 0.329412, 0.329412, 0.709804 ), Color( 1, 0.996078, 0.996078, 0.705882 ), Color( 0.886275, 0.329412, 0.329412, 0.709804 ), Color( 1, 0.996078, 0.996078, 0.705882 ), Color( 0.886275, 0.329412, 0.329412, 0.709804 ), Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="RectangleShape2D" id=20]
+extents = Vector2( 9, 9.5 )
+
+[sub_resource type="Animation" id=23]
+resource_name = "Intro"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Player_model:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1.5, 7, 7.2, 7.4, 7.5, 7.7, 7.9, 8, 8.2, 8.4 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 239, 182 ), Vector2( 357, 182 ), Vector2( 357, 182 ), Vector2( 357, 150 ), Vector2( 357, 182 ), Vector2( 357, 182 ), Vector2( 357, 150 ), Vector2( 357, 182 ), Vector2( 357, 182 ), Vector2( 357, 150 ), Vector2( 357, 182 ) ]
+}
+tracks/1/type = "method"
+tracks/1/path = NodePath("Player_model")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 1.4, 1.5, 7, 7.5, 8 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"values": [ {
+"args": [  ],
+"method": "play_walking"
+}, {
+"args": [  ],
+"method": "play_walking"
+}, {
+"args": [  ],
+"method": "play_idle"
+}, {
+"args": [  ],
+"method": "jump"
+}, {
+"args": [  ],
+"method": "jump"
+}, {
+"args": [  ],
+"method": "jump"
+} ]
+}
+tracks/2/type = "method"
+tracks/2/path = NodePath("DialogBox1")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 1.6, 2.9, 5.1, 9.5 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"values": [ {
+"args": [  ],
+"method": "dialog_one"
+}, {
+"args": [  ],
+"method": "dialog_one"
+}, {
+"args": [  ],
+"method": "dialog_one"
+}, {
+"args": [  ],
+"method": "change_scene"
+} ]
+}
+
+[sub_resource type="Animation" id=24]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Player_model:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 239, 182 ) ]
+}
+
+[sub_resource type="DynamicFont" id=25]
+size = 40
+font_data = ExtResource( 21 )
+
+[node name="Kings Throne Scene" type="Node2D"]
+script = ExtResource( 5 )
+
+[node name="KingsThroneTileSet" parent="." instance=ExtResource( 2 )]
+show_collision = true
+collision_layer = 2
+tile_data = PoolIntArray( 131072, -536870910, 0, 131073, -536870910, 0, 131074, -536870910, 0, 131075, -536870910, 0, 131076, -536870910, 0, 131077, -536870910, 0, 131078, -536870910, 0, 131079, -536870910, 0, 131080, -536870910, 0, 131081, -536870910, 0, 131082, -536870910, 0, 131083, -536870910, 0, 131084, -536870910, 0, 131085, -536870910, 0, 131086, -536870910, 0, 131087, -536870910, 0, 196608, 536870914, 0, 196609, 1, 0, 196610, 1, 0, 196611, 1, 0, 196612, 1, 0, 196613, 1, 0, 196614, 1, 0, 196615, 1, 0, 196616, 1, 0, 196617, 1, 0, 196618, 1, 0, 196619, 1, 0, 196620, 1, 0, 196621, 1, 0, 196622, 1, 0, 196623, 2, 0, 262144, 536870914, 0, 262145, 1, 0, 262146, 1, 0, 262147, 1, 0, 262148, 1, 0, 262149, 1, 0, 262150, 1, 0, 262151, 1, 0, 262152, 1, 0, 262153, 1, 0, 262154, 1, 0, 262155, 1, 0, 262156, 1, 0, 262157, 1, 0, 262158, 1, 0, 262159, 2, 0, 327680, 536870914, 0, 327681, 1, 0, 327682, 1, 0, 327683, 1, 0, 327684, 1, 0, 327685, 1, 0, 327686, 1, 0, 327687, 1, 0, 327688, 1, 0, 327689, 1, 0, 327690, 1, 0, 327691, 1, 0, 327692, 1, 0, 327693, 1, 0, 327694, 1, 0, 327695, 2, 0, 393216, 536870914, 0, 393217, 536870912, 0, 393218, 536870912, 0, 393219, 536870912, 0, 393220, 536870912, 0, 393221, 536870912, 0, 393222, 536870912, 0, 393223, 536870912, 0, 393224, 536870912, 0, 393225, 536870912, 0, 393226, 536870912, 0, 393227, 536870912, 0, 393228, 536870912, 0, 393229, 536870912, 0, 393230, 536870912, 0, 393231, 2, 0 )
+
+[node name="throne" parent="." instance=ExtResource( 6 )]
+position = Vector2( 442, 188 )
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2( 378, 150 )
+current = true
+zoom = Vector2( 0.2, 0.2 )
+
+[node name="king" parent="." instance=ExtResource( 4 )]
+position = Vector2( 409, 182 )
+
+[node name="DialogBox" parent="king" index="3"]
+visible = false
+
+[node name="Door" parent="." instance=ExtResource( 3 )]
+position = Vector2( 52, 181 )
+
+[node name="Player_model" type="KinematicBody2D" parent="." groups=["Saved", "playernode"]]
+position = Vector2( 239, 182 )
+collision_mask = 158
+script = ExtResource( 14 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="Player_model"]
+position = Vector2( 2, 0 )
+frames = SubResource( 1 )
+animation = "bow"
+frame = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player_model"]
+position = Vector2( 0, 0.125 )
+shape = SubResource( 2 )
+
+[node name="Camera2D" type="Camera2D" parent="Player_model"]
+zoom = Vector2( 0.25, 0.25 )
+limit_left = -350
+limit_bottom = 150
+drag_margin_h_enabled = true
+drag_margin_v_enabled = true
+drag_margin_left = 0.15
+drag_margin_top = 0.1
+drag_margin_right = 0.0
+drag_margin_bottom = 0.1
+editor_draw_limits = true
+
+[node name="ProgressBar" parent="Player_model" instance=ExtResource( 17 )]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player_model"]
+root_node = NodePath("../AnimatedSprite")
+anims/RESET = SubResource( 21 )
+anims/damaged = SubResource( 22 )
+anims/shoot = ExtResource( 10 )
+
+[node name="Timer" type="Timer" parent="Player_model"]
+wait_time = 1.1
+
+[node name="hit_detection" type="Area2D" parent="Player_model"]
+collision_layer = 2048
+collision_mask = 1024
+script = ExtResource( 15 )
+
+[node name="hit_box" type="CollisionShape2D" parent="Player_model/hit_detection"]
+position = Vector2( 0, -0.5 )
+shape = SubResource( 20 )
+
+[node name="soundGameMusic" type="AudioStreamPlayer" parent="Player_model"]
+stream = ExtResource( 1 )
+volume_db = -9.0
+
+[node name="soundJump" type="AudioStreamPlayer" parent="Player_model"]
+stream = ExtResource( 9 )
+volume_db = -2.0
+
+[node name="soundHurt" type="AudioStreamPlayer" parent="Player_model"]
+stream = ExtResource( 8 )
+volume_db = -4.0
+
+[node name="soundfireballhurt" type="AudioStreamPlayer" parent="Player_model"]
+stream = ExtResource( 7 )
+volume_db = -9.0
+
+[node name="soundDead" type="AudioStreamPlayer" parent="Player_model"]
+stream = ExtResource( 16 )
+
+[node name="ScenePlayer" type="AnimationPlayer" parent="."]
+anims/Intro = SubResource( 23 )
+anims/RESET = SubResource( 24 )
+script = ExtResource( 18 )
+
+[node name="DialogBox1" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 391.0
+margin_top = 157.0
+margin_right = 391.0
+margin_bottom = 157.0
+script = ExtResource( 19 )
+
+[node name="TextureRect" type="TextureRect" parent="DialogBox1"]
+margin_right = 39.0
+margin_bottom = 18.0
+texture = ExtResource( 20 )
+expand = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DialogBox1"]
+margin_left = 3.0
+margin_top = 3.0
+margin_right = 370.0
+margin_bottom = 114.0
+rect_scale = Vector2( 0.09, 0.09 )
+custom_colors/default_color = Color( 0.286275, 0.223529, 0.458824, 1 )
+custom_fonts/normal_font = SubResource( 25 )
+bbcode_enabled = true
+bbcode_text = "
+
+
+"
+text = "
+
+
+"
+
+[node name="Tween" type="Tween" parent="DialogBox1"]
+
+[connection signal="timeout" from="Player_model/Timer" to="Player_model" method="_on_Timer_timeout"]
+[connection signal="body_entered" from="Player_model/hit_detection" to="Player_model" method="_on_hit_detection_body_entered"]
+
+[editable path="king"]
+[editable path="Door"]
